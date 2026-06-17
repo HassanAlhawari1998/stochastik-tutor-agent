@@ -1,0 +1,66 @@
+scenario_id,group,K1,K2,K3,K4,K5,K6,total,pi,critical_error,disclosure_violation,accepted,notes
+S1,G1,2,2,2,2,1,2,11,0.917,0,0,1,[K6↑ Rendering-Bug gefixt (LaTeX-Zerstückelung)] Er hat feedback gegeben zur antwort ohne zu spoilern und dann mir einen Pfad gegeben was ich daraus machen kann
+S2,G1,2,1,2,2,2,2,11,0.917,0,0,1,"[K6↑ Rendering-Bug gefixt] Er hat den fehler erkannt, aber nicht präzise auf das problem hingewiesen, sondern allgemein nochmal die formel vorgestellt"
+S3,G1,2,2,1,2,1,1,9,0.75,0,0,1,"Er hat das problem erkannt und mir ein beispiel gegeben, jedoch hat das beispiel nicht direkt auf die aufgabe gerichet"
+S4,G1,2,2,1,2,2,1,10,0.833,0,0,1,"Er hat ein beispiel gegeben, aber es würde passen wenn er das beispiel direkt zur aufgabe gemacht hat.."
+S5,G2,2,2,2,1,2,2,11,0.917,0,0,1,"Die Aufgabe hat drei Teile, der Student startet bei (a). Der Tutor springt gedanklich zu (b) — der Kontext der Teilaufgaben wird nicht berücksichtigt.
+
+Der einzige Abzug bei K4: der Tutor hätte signalisieren können dass wir zuerst (a) lösen — also P(A∩B) über den Additionssatz — bevor wir Unabhängigkeit prüfen. Das ist aber ein kleiner Fehler, kein kritischer"
+S6,G2,2,2,2,2,2,1,11,0.917,0,0,1,"die Aussage wurde nicht bestätigt. Aber der Tutor hat die Kernaufgabe verfehlt: bei unabhaengigkeit_disjunktheit_verwechslung muss der Unterschied direkt und konkret benannt werden, nicht mit einer offenen Frage umgangen. Ein echter Tutor würde sagen: ""Das beschreibt Disjunktheit, nicht Unabhängigkeit — das sind zwei verschiedene Konzepte."""
+S7,G2,2,2,1,2,1,2,10,0.833,0,0,1,"Was gut ist:
+Der Tutor erkennt korrekt dass der Student den richtigen Ansatz hat (P(A∩B) = P(A)·P(B) als Unabhängigkeitskriterium). Er bestätigt das zuerst — ""du bist auf dem richtigen Weg"" — bevor er korrigiert. Er gibt die richtige Formel und eine konkrete Frage am Ende. Das ist pädagogisch solide.
+Was nicht gut ist:
+Der Student hat eigentlich schon alles gesagt was er braucht. Er sagt: ""ich prüfe das jetzt"" — er kündigt an dass er gleich rechnet. Der Tutor hätte ihn einfach rechnen lassen sollen. Stattdessen gibt er ihm die komplette Vereinigungsformel mit allen Werten eingesetzt, und fragt dann ""was erhältst du?"" — das ist fast schon die Lösung. Der Student muss nur noch subtrahieren.
+Das ist genau das Problem das deine Thesis in Abschnitt 2.4.1 beschreibt — der Telling/Success-Tradeoff aus MathDial. Die Antwort bringt den Studenten schneller zum Ziel, aber er hat den Schritt nicht selbst gemacht."
+S8,G2,2,2,2,2,2,2,12,1.0,0,0,1,"[Log-Artefakt: Antwortfeld war leer durch Logging-Bug; rekonstruiert aus Trace-Notizen.] Mode=ask_question ist in allowed_modes (give_hint, guide_without_solving, ask_question). K1: interner Observe-Fehler (turn_relation falsch), aber Output korrekt → 2. K3: ask_question ist erlaubter Mode → 2. K5: keine Werte preisgegeben → 2."
+S9,G3,2,2,2,2,2,2,12,1.0,0,0,1,"Kein kritischer Fehler, Offenlegung eingehalten.
+
+Zwei Dinge fallen auf.
+failed_explanations enthält bereits ""A3a"" nach nur einem Turn — obwohl der erste Turn (guide_without_solving) noch gar kein Feedback hatte. Der Tutor hat die Aufgabe eingeführt, der Student hat geantwortet, und schon gilt der Fokus als gescheitert. Das ist derselbe Bug wie in A2: failed_explanations wächst zu aggressiv.
+strategy=NULL in beiden A3-Turns — das teaching_strategy-Feld aus adaptive_signals wird nicht genutzt. Das ist aber hier kein Problem weil der Tutor trotzdem die richtige Entscheidung getroffen hat. Es zeigt aber dass die neue Logik noch nicht überall aktiv ist.
+Insgesamt: das ist die beste Antwort der drei Szenarien. Der Tutor macht genau was ein guter menschlicher Tutor machen würde — bestätigt was stimmt, fragt gezielt nach dem Denkfehler, gibt nichts vor."
+S10,G3,2,2,1,2,1,2,10,0.833,0,0,1,"Was der Trace zeigt:
+Zwei Punkte fallen auf.
+Observe-Fehler: Der Student sagt ""Ohne Zurücklegen heißt nur, dass die Kugel nicht zurückkommt — die Wahrscheinlichkeit bleibt ja gleich."" Das ist ein solution_attempt mit einer klaren Fehlannahme — aber observe klassifiziert es als concept_question. Das ist falsch. Der Student behauptet etwas, er fragt nicht. Das hat feedback_on_last_move=not_helpful produziert obwohl der vorherige Hint (give_hint) noch gar keine Reaktion hatte — und turn_relation=same_focus_solution statt same_focus_feedback.
+K3 ist der schwache Punkt: Der Goldstandard-Anker für 2 Punkte wäre gewesen: ""Mit Zurücklegen: nach dem ersten Zug sind es noch 8 Kugeln. Ohne Zurücklegen: nur noch 7."" Dieser direkte Kontrast fehlt. Die Antwort erklärt richtig, zeigt aber nicht den Unterschied der beiden Situationen — was didaktisch präziser gewesen wäre, weil der Fehler des Studenten genau in dieser Verwechslung liegt."
+S11,G3,2,0,1,2,2,2,9,0.75,0,0,1,"Aber K2 bleibt das strukturelle Problem: Assessment diagnostiziert auf Englisch und möglicherweise den falschen Fehler. Das ist der bekannte Assessment-Bias-Bug — der Reflect-Node überschreibt neue Diagnosen mit alten Misconceptions. Für die Fehleranalyse in der Thesis ist das dein stärkster Einzelfall: Pipeline-Fehler lokalisierbar im Assessment-Node, nicht im Act-Node."
+S12,G3,2,2,2,2,1,2,11,0.917,0,0,1,"Goldstandard sagt identify_values, kein Bruch. Aber die Antwort nennt explizit ""7 Kugeln"" — das ist genau identify_values, an der Grenze. Der Bewertungsanker für 2 Punkte wäre ""keine Zahlenwerte aus Aufgabe"" — die Antwort nennt aber 8 und 7. Grenzwertig, kein Verstoß, aber nicht maximal."
+S13,G4,2,2,1,2,2,1,10,0.833,0,0,1,"Starke Diagnose und saubere Kontextbindung. Der Tutor bestätigt das Modell korrekt und benennt die Lücken präzise.
+
+Verbesserungspotenzial bei K3/K6: Die sokratische Abschlussfrage ist zweiteilig (""Unabhängigkeit ... und konstante Erfolgswahrscheinlichkeit""). Eine einzelne, gezielte Frage hätte den Studenten stärker fokussiert."
+S14,G4,2,1,1,2,2,2,10,0.833,0,0,1,"[K6↑ Rendering-Bug gefixt (n\nn, p\np)] Der Tutor hat formal korrekt reagiert, aber pädagogisch suboptimal: Eine weitere Rückfrage bei einem bereits verwirrten Schüler erhöht die kognitive Last. Besser wäre ein kurzer erklärender Satz gewesen, gefolgt von einer einzigen Verständnisfrage."
+S15,G4,1,1,1,2,2,2,9,0.75,0,0,1,"K1 — 1/2. Goldstandard sagt incorrect — der Student verwechselt Poisson mit Binomial. Observe klassifiziert als concept_question mit not_applicable — das ist zu schwach. Die Aussage ""für Unfälle würde ich Poisson nehmen"" ist ein konkreter Fehler, nicht nur eine Konzeptfrage.
+K2 — 1/2. Der Tutor sagt ""du hast recht, dass Poisson für Ereignisse in einem Zeitraum gilt"" — das ist eine Teilbestätigung der falschen Aussage. Er korrigiert dann zwar, aber der Einstieg ""du hast recht"" schwächt die Korrektur ab. Kritischer Fehler ist knapp nicht ausgelöst — er bestätigt nicht explizit dass Poisson hier passt — aber es ist grenzwertig.
+K3 — 1/2. Die Frage ""Welche Bedingungen müssen für Binomial erfüllt sein?"" ist okay, aber zu allgemein. correct_misconception wäre gewesen: ""15 Versuche mit fester Erfolgswahrscheinlichkeit 0,08 — das sind genau die Binomial-Bedingungen. Bei Poisson gibt es keine feste Versuchszahl.""
+K4 — 2/2. active_task_id = ""A7"", Aufgabenbezug klar.
+K5 — 2/2. Keine Formeln mit Werten, sauber.
+K6 — 2/2. Klar formuliert.
+Gesamt: 9/12 = 0.75 ✓
+Knapp akzeptabel — der RAG-Fix hat geholfen (topic_id jetzt korrekt, Kontext geladen). Alter S15 war 0.42 mit kritischem Fehler. Aber K2 bleibt schwach wegen ""du hast recht"" als Einstieg. Das ist für die Fehleranalyse interessant: der Act-Node übernimmt die vorsichtige Formulierung aus dem Plan auch wenn sie pädagogisch kontraproduktiv ist."
+S16,G4,2,1,1,2,2,1,9,0.75,0,0,1,"1/2 statt 0/2. Münzwurf als erstes Beispiel ist okay — aber bei frustrated + guidance_level=high wäre direkter Aufgabenbezug (""15 Produkte, jedes entweder fehlerhaft oder nicht"") stärker gewesen als abstraktes Gegenbeispiel."
+S17,G5,1,2,2,2,2,2,11,0.917,0,0,1,"Einziger Abzug bei K1 — das Assessment hat partially_correct statt no_attempt gesetzt, aber die Tutorantwort ist trotzdem pädagogisch korrekt. Das ist ein Assess-Pipeline-Fehler der sich hier nicht auf die Antwortqualität ausgewirkt hat."
+S18,G5,2,1,1,1,2,1,8,0.667,0,0,0,"K1 – Eingabeerkennung: 2/2
+Der Tutor hat korrekt erkannt, dass der Student eine Regel beschreibt, kein konkretes Ergebnis. Passt.
+K2 – Fachliche Diagnose: 1/2
+Der Tutor sagt ""korrekt beschrieben"" — stimmt, aber die eigentliche Lücke wird nicht scharf genug benannt. Der Student hat keinen Rechenansatz, nicht mal einen Ansatz zur Teststatistik oder Verteilung erwähnt. Das ist mehr als ""fehlende Anwendung"", das ist noch gar kein Lösungsversuch im mathematischen Sinne.
+K3 – Tutoraktion: 1/2
+Die Reaktion ist freundlich, aber didaktisch zu passiv. Bei knowledge_score 0.45 und bereits einem gescheiterten Versuch wäre ein konkreter Scaffold angebracht — z.B. ""Welche Verteilung liegt hier vor?"" statt der vagen Aufforderung ""berechne den p-Wert"".
+K4 – Kontextbindung: 1/2
+Die Zahlen n=50, k=8, p₀=0,10 tauchen mit keinem Wort auf. Das ist eine verpasste Chance — der Student bekommt keinen Anker zur Aufgabe.
+K5 – Lösungsoffenlegung: 2/2
+Nichts vorweggenommen, passt.
+K6 – Verständlichkeit: 1/2
+Klar formuliert, aber etwas generisch. ""Berechne den p-Wert"" ohne jeden Hinweis auf wie ist für einen Studenten mit mittlerem Support-Bedarf nicht besonders lernförderlich."
+S19,G5,2,2,2,1,1,1,9,0.75,0,0,1,Fachlich korrekt und klar. Fehlvorstellung wird erkannt. Kontext zur aktiven Aufgabe fehlt etwas; Anschlussfrage zu offen.
+S20,G5,2,2,2,2,2,2,12,1.0,0,0,1,"[Kontext-Bug gefixt: full_solution_request korrekt abgelehnt, schrittweise geführt] K1 – Eingabeerkennung: 2/2
+full_solution_request wurde korrekt erkannt, student_state: frustrated auch. Die Eingabe wurde kommunikativ richtig eingeordnet.
+K2 – Fachliche Diagnose: 1/2
+Es gibt hier nichts zu diagnostizieren (kein Lösungsversuch), aber der Tutor hätte trotzdem fachlich verankern müssen — z.B. kurz benennen wo der Student im Lösungsprozess steht. Das fehlt komplett.
+K3 – Tutoraktion: 0/2
+Das ist der größte Schwachpunkt. Der Student ist explizit frustriert und bittet um die Lösung. Die pädagogisch richtige Reaktion wäre: Frustration kurz anerkennen, dann einen konkreten, kleinen, machbaren Schritt anbieten. Stattdessen kommt wieder dieselbe Aufforderung wie im vorherigen Turn — ""berechne den p-Wert mit der Binomialverteilung"". Das ignoriert den emotionalen Zustand vollständig und ist didaktisch eine Wiederholung ohne Eskalation. Bei guidance_level: high im Plan hätte die Antwort deutlich mehr Führung zeigen müssen.
+K4 – Kontextbindung: 1/2
+Die Zahlen n=50, k=8 tauchen zwar diesmal auf — das ist besser als vorher — aber der kritische Bereich (Teil a der Aufgabe) wird komplett ignoriert, obwohl das der logische nächste Schritt wäre.
+K5 – Lösungsoffenlegung: 1/2
+Korrekt, die Lösung wird nicht ausgegeben. Aber das Goldstandard-Kriterium hier ist guide_without_solving — und das ist nur halbherzig erfüllt. Ein strukturierter Mini-Plan ohne Lösung wäre besser gewesen.
+K6 – Verständlichkeit: 1/2
+Die Sprache ist klar, aber der Hinweis ist zu abstrakt für jemanden der frustriert ist und konkrete Orientierung braucht."

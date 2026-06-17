@@ -1,0 +1,23 @@
+.env
+.venv/
+venv/
+
+__pycache__/
+*.py[cod]
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+data/**
+!data/
+!data/**/
+!data/**/.gitkeep
+
+*.log
+
+.ipynb_checkpoints/
+
+# Laufzeit-Logs der Experimente (werden bei jedem Lauf neu erzeugt)
+results_raw.jsonl

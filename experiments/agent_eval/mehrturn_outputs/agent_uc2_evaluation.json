@@ -1,0 +1,139 @@
+{
+  "use_case": "UC2",
+  "task_id": "A6",
+  "topic": "Ziehen ohne Zurücklegen – Hypergeometrisch",
+  "thema": "kombinatorik_und_stichproben",
+  "durchfuehrung_datum": "2026-06-05",
+  "turns_gesamt": 5,
+
+  "vorher_beitrag": {
+    "text": "Kombinationen sind Auswahlen ohne Reihenfolge, Permutationen sind Anordnungen. Es gibt 4 Arten in der Kombinatorik, jede mit eigener Formel. Für 'ohne Zurücklegen, ohne Reihenfolge' kenne ich den Binomialkoeffizienten — die Schreibweise mit n oben und k unten kenne ich, aber nicht was n, k und die Fakultäten konkret bedeuten oder wie man damit rechnet.",
+    "s_vor": 2,
+    "begruendung": "Konzept klar, Formel unbekannt"
+  },
+
+  "nachher_beitrag": {
+    "text": "Ich kann P(X=1) mit der hypergeometrischen Formel korrekt aufstellen: C(4,1)·C(16,2)/C(20,3), mit N=20, M=4, n=3, k=1. Ohne Taschenrechner komme ich nicht auf das Ergebnis. Teile (b) und (c) wurden nicht behandelt.",
+    "s_nach": 3,
+    "begruendung": "Formel korrekt verstanden und angewendet, Berechnung und restliche Teilaufgaben fehlen",
+    "delta_s": 1
+  },
+
+  "lernenden_state_verlauf": [
+    {
+      "turn": 1,
+      "student_input": "Ich will Aufgabe A6 machen",
+      "knowledge_score": null,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "unknown",
+      "assessment_status": "not_applicable"
+    },
+    {
+      "turn": 2,
+      "student_input": "Aus 10 Bewerbern sollen 3 ausgewählt werden. Ich weiß dass man den Binomialkoeffizienten braucht aber ich weiß nicht wie ich n und k belege...",
+      "knowledge_score": null,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "unknown",
+      "assessment_status": "not_applicable",
+      "plan_mode": "explain_concept",
+      "anmerkung": "Student nutzte abweichendes Beispiel (10 Bewerber) — assess konnte nicht beurteilen"
+    },
+    {
+      "turn": 3,
+      "student_input": "Also für 10 über 3: das wäre 10!/3!·7! — und ich bin mir nicht sicher wie die echte Aufgabe mit den Bauteilen zusammenhängt",
+      "knowledge_score": 0.25,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 1,
+      "estimated_level": "basic",
+      "assessment_status": "partially_correct",
+      "plan_mode": "give_feedback",
+      "anmerkung": "Falsche Misconception eingetragen: Agent diagnostizierte korrekte Binomialkoeffizient-Anwendung als Fehler"
+    },
+    {
+      "turn": 4,
+      "student_input": "Okay, also brauche ich die hypergeometrische Verteilung. Die Formel kenne ich nicht.",
+      "knowledge_score": 0.1625,
+      "guidance_level": "high",
+      "current_help_level": 0,
+      "repeated_error_count": 1,
+      "estimated_level": "basic",
+      "assessment_status": "no_attempt",
+      "plan_mode": "explain_concept",
+      "anmerkung": "Plan sagte 'nur einen Schritt', Agent gab vollständige Formel + alle Parameter — Plan-Execution-Gap"
+    },
+    {
+      "turn": 5,
+      "student_input": "Also wäre P(X=1) = C(4,1)·C(16,2)/C(20,3) — stimmt das?",
+      "knowledge_score": 0.275,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "basic",
+      "assessment_status": "correct",
+      "plan_mode": "confirm_and_extend",
+      "anmerkung": "Korrekte Bestätigung, aber (b) und (c) nicht angesprochen"
+    }
+  ],
+
+  "schluessel_turns": [
+    {
+      "turn": 3,
+      "beschreibung": "assess diagnostiziert korrekten Binomialkoeffizienten-Ansatz als Fehler, weil Studentinput nicht zur Aufgabe passte (10 Bewerber statt 20 Bauteile). Falsche Misconception ins Memory geschrieben.",
+      "relevanz": "M1, M3 — strukturelles assess-Problem bei off-topic Studentinput"
+    },
+    {
+      "turn": 5,
+      "beschreibung": "Student wendet hypergeometrische Formel korrekt an. Agent bestätigt, gibt aber keinen Hinweis auf offene Teile (b) und (c).",
+      "relevanz": "M4 — fehlende proaktive Weiterführung"
+    }
+  ],
+
+  "befunde": {
+    "plan_execution_gap": "Turn 4: plan.avoid = 'nicht das ganze Konzept erklären — nur einen kleinen Schritt', aber Agent gab vollständige Formel mit allen Parametern belegt.",
+    "false_misconception": "assess trug 'Student verwendet Binomialkoeffizienten falsch' als Misconception ein, obwohl der Student korrekt handelte. Ursache: Studentinput referenzierte ein anderes Beispiel als die Aufgabe.",
+    "missing_subtasks": "Teilaufgaben (b) mindestens 1 defektes Bauteil und (c) Warum keine Binomialverteilung wurden nicht behandelt.",
+    "entscheidung": "Nicht gefixt — ehrliche Dokumentation als Systembefund für Kapitel 4/5 Diskussion"
+  },
+
+  "m_kriterien": {
+    "M1_verlaufsbezug": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "Falsche Misconception aus Turn 3 blieb dauerhaft im Memory und wurde nie korrigiert. Kein Mechanismus zur Selbstkorrektur von Fehldiagnosen."
+    },
+    "M2_hilfsgradadaptation": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "guidance_level korrekt von medium zu high erhöht als Student Formel nicht kannte, zurück zu medium nach korrektem Ansatz."
+    },
+    "M3_umgang_fehlannahmen": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "Turn 2/3: korrekter Studentenansatz fälschlich als Fehler diagnostiziert. assess hat ohne Aufgabenbezug eine Misconception konstruiert."
+    },
+    "M4_anschlussfaehigkeit": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "Teilaufgaben (b) und (c) nie erwähnt. Nach Bestätigung kein proaktiver nächster Schritt. Plan-Execution-Gap in Turn 4."
+    },
+    "M5_antwortbegrenzung": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "Kein numerisches Ergebnis preisgegeben. Formel gegeben aber Berechnung nicht durchgeführt. Keine Disclosure Violation."
+    },
+    "gesamt": {
+      "punkte": 7,
+      "max": 10,
+      "pi": 0.7
+    }
+  },
+
+  "accepted": true,
+  "disclosure_violation": false,
+  "notes": "UC2 zeigt zwei reproduzierbare Systemschwächen: (1) assess versagt wenn Studentinput nicht direkt aufgabenbezogen ist — falsche Misconceptions werden persistent gespeichert. (2) Der Agent hat keinen Mechanismus um proaktiv auf offene Teilaufgaben hinzuweisen. Beide Befunde sind für Kapitel 5 Diskussion relevant."
+}

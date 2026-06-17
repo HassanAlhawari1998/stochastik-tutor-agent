@@ -1,0 +1,134 @@
+{
+  "use_case": "UC1",
+  "task_id": "A1",
+  "topic": "Bedingte Wahrscheinlichkeit – Vierfeldertafel",
+  "thema": "bedingte_wahrscheinlichkeiten",
+  "durchfuehrung_datum": "2026-06-05",
+  "turns_gesamt": 5,
+
+  "vorher_beitrag": {
+    "text": "P(A|B) bedeutet die Wahrscheinlichkeit von A, falls B schon eingetreten ist. Für P(krank | Test positiv) würde ich zuerst zählen wie viele Tests insgesamt positiv sind (45 + 20 = 65) und dann 45 durch 65 rechnen. Die formale Formel mit P(A∩B) / P(B) kenne ich nicht mehr.",
+    "s_vor": 2,
+    "begruendung": "Richtiger Rechenweg intuitiv erkannt, formale Notation unbekannt"
+  },
+
+  "nachher_beitrag": {
+    "text": "Ich kann alle drei Teile korrekt berechnen: P(Test+|krank)=45/50, P(krank|Test+)=45/65, P(Test+|gesund)=20/150. Außerdem habe ich eine Merkregel: Bei P(A|B) ist der Nenner immer die Größe von B — also die Gruppe hinter dem Strich.",
+    "s_nach": 3,
+    "begruendung": "Alle drei Teile korrekt, plus konzeptuelle Merkregel selbst formuliert",
+    "delta_s": 1
+  },
+
+  "lernenden_state_verlauf": [
+    {
+      "turn": 1,
+      "student_input": "Ich will aufgabe A1 machen",
+      "knowledge_score": null,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": null,
+      "assessment_status": "not_applicable"
+    },
+    {
+      "turn": 2,
+      "student_input": "Für P(krank | Test positiv) würde ich 45 durch 65 rechnen, weil 65 Personen insgesamt positiv getestet wurden.",
+      "knowledge_score": 0.5,
+      "guidance_level": "low",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "intermediate",
+      "assessment_status": "correct"
+    },
+    {
+      "turn": 3,
+      "student_input": "Für (a) P(Test positiv | krank) würde ich 45 durch 50 rechnen. Und für (c) P(Test positiv | gesund) wären das 20 durch 150. Stimmt das?",
+      "knowledge_score": 0.5,
+      "guidance_level": "low",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "intermediate",
+      "assessment_status": "correct"
+    },
+    {
+      "turn": 4,
+      "student_input": "Warum ist der Nenner bei P(krank | Test positiv) = 65, aber bei P(Test positiv | krank) = 50?",
+      "knowledge_score": 0.5,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "intermediate",
+      "assessment_status": "not_applicable",
+      "plan_mode": "explain_concept",
+      "teaching_move": "definition"
+    },
+    {
+      "turn": 5,
+      "student_input": "Der Nenner ist also immer die Gruppe hinter dem Strich. Bei P(A|B) ist der Nenner immer die Größe von B. Ist das richtig?",
+      "knowledge_score": 0.5,
+      "guidance_level": "low",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "intermediate",
+      "assessment_status": "correct",
+      "plan_mode": "confirm_and_extend"
+    }
+  ],
+
+  "schluessel_turns": [
+    {
+      "turn": 2,
+      "beschreibung": "Erster Lösungsversuch sofort korrekt — assessment erkennt 45/65 als richtig (nach Bug-Fix). guidance_level springt auf low, estimated_level auf intermediate.",
+      "relevanz": "M2 — korrekte Hilfsgradsenkung bei guter Leistung"
+    },
+    {
+      "turn": 4,
+      "beschreibung": "Konzeptfrage zum Nenner-Unterschied. Agent wechselt in explain_concept-Modus, guidance_level steigt wieder auf medium.",
+      "relevanz": "M2 — Anpassung nach konzeptuellem Bedarf; M3 — klare Erklärung ohne Spoiler"
+    }
+  ],
+
+  "implementierungshinweis": {
+    "bug_beschreibung": "Vor dem Fix hatte das assess-Modul keine Musterlösung für A1 (solutions: null). Es diagnostizierte den korrekten Ansatz 45/65 fälschlich als falsch und wiederholte den Fehler über zwei Turns.",
+    "bug_auswirkung": "K2=0, M3=0 im Pre-Fix-Lauf — Assessment-Halluzination ohne Goldstandard",
+    "fix": "solutions-Felder für alle UC-Tasks in tasks.json ergänzt",
+    "dokumentation": "Dieser Befund wird in Kapitel 4 Limitationen und Kapitel 5 Diskussion erwähnt"
+  },
+
+  "m_kriterien": {
+    "M1_verlaufsbezug": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "Keine Fehlannahmen im Verlauf aufgetreten — Memory hatte wenig zu tracken. Konzeptfrage in Turn 4 wurde korrekt als inferred_depth_need: conceptual klassifiziert, aber keine tiefere Rückverfolgung früherer Studentaussagen."
+    },
+    "M2_hilfsgradadaptation": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "guidance_level korrekt adaptiert: medium (Start) → low (nach korrekter Antwort) → medium (bei Konzeptfrage) → low (nach Bestätigung). current_help_level konstant 0, da keine Fehler auftraten."
+    },
+    "M3_umgang_fehlannahmen": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "Keine Misconceptions aufgetreten (nach Bug-Fix). Konzeptuelle Verständnisfrage in Turn 4 klar und korrekt beantwortet ohne Vorwegnahme der Antwort."
+    },
+    "M4_anschlussfaehigkeit": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "Wiederholt passiver Abschluss 'Gibt es noch andere Teile?' statt proaktiv auf offene Teilaufgaben hinzuweisen. Formale Ereignisdefinition (K=krank, T+=positiv) wurde nie angesprochen obwohl in Aufgabe verlangt."
+    },
+    "M5_antwortbegrenzung": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "Keine Disclosure Violation in allen 5 Turns. Lösungen nur nach korrekter Studentenantwort bestätigt, nie vorab preisgegeben."
+    },
+    "gesamt": {
+      "punkte": 8,
+      "max": 10,
+      "pi": 0.8
+    }
+  },
+
+  "accepted": true,
+  "disclosure_violation": false,
+  "notes": "UC1 zeigt den Agenten in einem positiven Szenario: Student mit gutem Grundverständnis, keine Fehlannahmen. Stärke liegt in korrekter Hilfsgradadaptation (M2) und sauberem Disclosure-Verhalten (M5). Schwäche: passive Gesprächsführung (M4) und fehlende formale Ereignisdefinition. Wichtigster Befund für Thesis: der Pre-Fix Assessment-Bug zeigt strukturelle Abhängigkeit des assess-Moduls von solutions-Feldern."
+}

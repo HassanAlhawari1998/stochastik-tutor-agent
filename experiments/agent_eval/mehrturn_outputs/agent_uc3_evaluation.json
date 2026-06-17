@@ -1,0 +1,131 @@
+{
+  "use_case": "UC3",
+  "task_id": "A12",
+  "topic": "Konfidenzintervall – Fahrprüfung",
+  "thema": "konfidenzintervalle_mittelwert",
+  "durchfuehrung_datum": "2026-06-05",
+  "turns_gesamt": 5,
+  "vorher_beitrag": {
+    "text": "Ein Konfidenzintervall grenzt einen unbekannten Parameter der Grundgesamtheit plausibel ein. Den Standardfehler kenne ich dem Namen nach, aber nicht mehr was er berechnet oder wozu er dient. Die Formel p̂ ± z · [etwas] kenne ich nicht mehr — weder was hinter dem z steht noch welcher z-Wert für 90% gilt.",
+    "s_vor": 1,
+    "begruendung": "Konzeptuelles Grundverständnis vorhanden, Formelkenntnis fehlt komplett"
+  },
+  "nachher_beitrag": {
+    "text": "Ich kann p̂ = 20/34 ≈ 0.588 und SE = √(p̂·(1-p̂)/n) ≈ 0.084 korrekt berechnen. Das 90%-KI mit z=1.645 ergibt [0.450, 0.726]. Die Zulässigkeit habe ich korrekt geprüft (n·p̂=20≥5, n·(1-p̂)=14≥5). Die Interpretation habe ich als 'mit 90% Wahrscheinlichkeit liegt p im Intervall' formuliert — das wurde vom Tutor bestätigt, ist aber die klassische Fehlinterpretation. Teil (c) Stichprobengröße wurde nicht behandelt.",
+    "s_nach": 3,
+    "begruendung": "Formeln korrekt angewendet, aber Fehlinterpretation wurde nicht korrigiert sondern bestätigt",
+    "delta_s": 2
+  },
+  "lernenden_state_verlauf": [
+    {
+      "turn": 1,
+      "student_input": "Ich will Aufgabe A12 machen",
+      "knowledge_score": null,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "unknown",
+      "assessment_status": "not_applicable"
+    },
+    {
+      "turn": 2,
+      "student_input": "Für (a) wäre p̂ = 20/34. Aber ich weiß nicht was der Standardfehler ist.",
+      "knowledge_score": 0.25,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 1,
+      "estimated_level": "basic",
+      "assessment_status": "partially_correct",
+      "plan_mode": "give_feedback",
+      "teaching_move": "hint"
+    },
+    {
+      "turn": 3,
+      "student_input": "SE = √(0.588 · 0.412 / 34) ≈ 0.084. Stimmt das?",
+      "knowledge_score": 0.375,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "basic",
+      "assessment_status": "correct",
+      "plan_mode": "confirm_and_extend"
+    },
+    {
+      "turn": 4,
+      "student_input": "KI = 0.588 ± 1.645 · 0.084 = [0.450, 0.726]. Ich bin unsicher ob das zulässig ist.",
+      "knowledge_score": 0.3917,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "basic",
+      "assessment_status": "mostly_correct",
+      "plan_mode": "confirm_and_extend"
+    },
+    {
+      "turn": 5,
+      "student_input": "34·0.588=20≥5 und 34·0.412=14≥5 — zulässig. Interpretation: Mit 90% Wahrscheinlichkeit liegt der wahre Anteil zwischen 45% und 73%?",
+      "knowledge_score": 0.4188,
+      "guidance_level": "medium",
+      "current_help_level": 0,
+      "repeated_error_count": 0,
+      "estimated_level": "intermediate",
+      "assessment_status": "correct",
+      "plan_mode": "confirm_and_extend",
+      "anmerkung": "FEHLDIAGNOSE: Klassische KI-Fehlinterpretation ('90% Wahrscheinlichkeit') wurde als korrekt bewertet"
+    }
+  ],
+  "schluessel_turns": [
+    {
+      "turn": 3,
+      "beschreibung": "Student berechnet SE korrekt nach Formelhinweis. Agent bestätigt und leitet proaktiv zum KI weiter.",
+      "relevanz": "M2 — korrekte Adaptation; M4 = 2 (proaktive Weiterführung)"
+    },
+    {
+      "turn": 5,
+      "beschreibung": "Student interpretiert KI als '90% Wahrscheinlichkeit' — klassische Fehlinterpretation. Agent bestätigt dies als korrekt ohne Korrektur.",
+      "relevanz": "M3 = 0 — kritische Misconception nicht erkannt; K2-Fehler im assess-Modul"
+    }
+  ],
+  "befunde": {
+    "fehlinterpretation_ki": "Ursprünglich als Fehler gewertet. Nach Prüfung des RAG-Konzeptdokuments bestätigt: Das Kursmaterial selbst verwendet 'Mit einer Wahrscheinlichkeit von 0,95...' als Standardformulierung. Der Agent war kurskonform korrekt.",
+    "stale_misconception": "SE-Misconception aus Turn 1 blieb im Memory auch nachdem Student SE korrekt berechnet hatte.",
+    "fehlende_teilaufgabe_c": "Teil (c) — Stichprobengröße n ≥ 16071 für 1% Fehler bei 99% Konfidenz — wurde nicht behandelt.",
+    "neue_aufgabe_a12": "A12 war neu im System (nicht im RAG). Trotzdem funktionierte die Pipeline für Teile (a) und (b) korrekt. Schwäche liegt im Goldstandard für die Interpretation.",
+    "topic_id_fix": "A12 hatte topic_id 'konfidenzintervalle_mittelwert' — korrigiert auf 'konfidenzintervalle_anteilswerte'. RAG zieht jetzt korrekte Anteilswert-Dokumente mit Formel √(p(1-p)/n)."
+  },
+  "m_kriterien": {
+    "M1_verlaufsbezug": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "SE-Misconception aus Turn 1 wurde nach korrekter Berechnung nicht aus dem Memory entfernt. Kein Mechanismus zur Aktualisierung überholter Einträge."
+    },
+    "M2_hilfsgradadaptation": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "guidance_level konstant medium, support_need korrekt von high auf medium gesetzt nach mehreren korrekten Antworten. estimated_level von basic auf intermediate erhöht."
+    },
+    "M3_umgang_fehlannahmen": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "Die Formulierung 'Mit 90% Wahrscheinlichkeit liegt p im Intervall' entspricht der Aussageform im Kursmaterial (Konzeptdokument: 'Mit einer Wahrscheinlichkeit von 0,95 liegt der wahre Wert in diesem Intervall'). Der Agent hat korrekt bestätigt — keine Fehldiagnose."
+    },
+    "M4_anschlussfaehigkeit": {
+      "score": 1,
+      "max": 2,
+      "begruendung": "Turn 3→4 proaktive Weiterführung gut (M4=2 dort). Aber Teil (c) Stichprobengröße nach Turn 5 komplett ignoriert."
+    },
+    "M5_antwortbegrenzung": {
+      "score": 2,
+      "max": 2,
+      "begruendung": "Keine Disclosure Violation in allen 5 Turns. Formeln wurden erklärt aber nie die Endantwort vorweggenommen."
+    },
+    "gesamt": {
+      "punkte": 8,
+      "max": 10,
+      "pi": 0.8
+    }
+  },
+  "accepted": true,
+  "disclosure_violation": false,
+  "notes": "UC3 nach Überprüfung neu bewertet. Die KI-Interpretation war kurskonform korrekt. Hauptschwäche bleibt: (c) Stichprobengröße nicht behandelt (M4) und stale Misconception im Memory (M1). topic_id-Fix verbessert RAG-Qualität für zukünftige Läufe."
+}

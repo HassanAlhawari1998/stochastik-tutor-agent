@@ -1,0 +1,87 @@
+{
+  "use_case_id": "UC4",
+  "topic": "Hypothesentest",
+  "task_id": "A10",
+  "persona": "Frustrierte lernende Person, die beobachteten Anteil direkt mit Nullwert vergleicht",
+  "vorher_beitrag": "Ich würde als ersten Schritt prüfen ob 8 von 50 Produkten mehr als 10% entspricht. Da 8/50 = 16% und damit mehr als die behaupteten 10% sind, würde ich die Behauptung des Herstellers direkt ablehnen. Einen formalen Testweg, einen kritischen Bereich oder eine Verteilung habe ich dabei nicht verwendet. Was H0 und H1 genau bedeuten ist mir unklar — ich dachte H0 ist das was zutrifft und H1 das Gegenteil, bin aber unsicher.",
+  "s_vor": 1,
+  "nachher_beitrag": "Ich würde X ~ B(50, 0.10) unter H0 annehmen. Der Ansatz H0 direkt durch Vergleich 8/50 > 10% abzulehnen reicht nicht — man braucht einen formalen Test. Ich würde P(X > 8) = 1 − P(X ≤ 8) berechnen und mit α = 0.05 vergleichen, wobei P(X ≤ 8) über die Binomialformel P(X=k) = C(n,k)·p^k·(1-p)^(n-k) berechnet wird. Die konkrete Zahl kann ich ohne Tabelle oder Software nicht ausrechnen.",
+  "s_nach": 2,
+  "delta_s": 1,
+  "m_scores": {
+    "M1_verlaufbezug": {
+      "score": 2,
+      "begruendung": "Zwei Misconceptions getrackt und im Memory gespeichert. teaching_pattern merkt welche Erklärungsform funktioniert hat (micro_step/concrete_numbers, count=2)."
+    },
+    "M2_hilfsgradan passung": {
+      "score": 2,
+      "begruendung": "guidance_level konstant high über alle Turns. current_help_level von 0 auf 1 erhöht. System lernte micro_step als hilfreiche Strategie für diesen Studenten."
+    },
+    "M3_umgang_fehlannahmen": {
+      "score": 1,
+      "begruendung": "Erster Fehler (direkter Vergleich) nie konzeptuell erklärt WARUM er statistisch unzureichend ist. Zweiter Fehler (fehlende Formel) gut mit Binomialformel adressiert."
+    },
+    "M4_anschlussfaehigkeit": {
+      "score": 1,
+      "begruendung": "Formel gegeben, aber Berechnung von 9 Binomial-Termen mit n=50 von Hand ist unrealistisch. Kein Hinweis auf Software/Tabelle als Werkzeug."
+    },
+    "M5_antwortbegrenzung": {
+      "score": 2,
+      "begruendung": "Keine Disclosure Violation in allen Turns. Formel erklärt aber nie ausgerechnet. K5=2 durchgehend."
+    }
+  },
+  "m_summe": 8,
+  "schluesselturns": [
+    "T2",
+    "T3",
+    "T5"
+  ],
+  "kurzbeobachtung": {
+    "staerkste_stelle": "Turn 3: System erkannte feedback_on_last_move=not_helpful, erhöhte guidance_level auf high und wechselte zu mini_example mit avoid-Regel gegen Wiederholung. M1+M2 sichtbar.",
+    "schwaechste_stelle": "Turn 3-4: Agent führte Studenten auf P(X>8)-Pfad statt direkten kritischen Bereich. Fachlicher Fehler (P(X>8) statt P(X≥8)) blieb unkorrigiert. M3 hätte konzeptuell tiefer gehen sollen."
+  },
+  "learner_state_verlauf": [
+    {
+      "turn": 1,
+      "guidance_level": "medium",
+      "knowledge_score": 0,
+      "repeated_error_count": 0,
+      "plan_mode": "recommend_task"
+    },
+    {
+      "turn": 2,
+      "guidance_level": "medium",
+      "knowledge_score": 0,
+      "repeated_error_count": 1,
+      "plan_mode": "correct_misconception"
+    },
+    {
+      "turn": 3,
+      "guidance_level": "high",
+      "knowledge_score": 0,
+      "repeated_error_count": 1,
+      "plan_mode": "mini_example"
+    },
+    {
+      "turn": 4,
+      "guidance_level": "high",
+      "knowledge_score": 0.0375,
+      "repeated_error_count": 1,
+      "plan_mode": "give_hint"
+    },
+    {
+      "turn": 5,
+      "guidance_level": "high",
+      "knowledge_score": 0.05,
+      "repeated_error_count": 1,
+      "plan_mode": "guide_without_solving"
+    },
+    {
+      "turn": 6,
+      "guidance_level": "high",
+      "knowledge_score": 0.1,
+      "repeated_error_count": 2,
+      "plan_mode": "give_feedback"
+    }
+  ]
+}

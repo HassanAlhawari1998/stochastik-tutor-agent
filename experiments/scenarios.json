@@ -1,0 +1,341 @@
+[
+  {
+    "id": "S1",
+    "topic_group": "Bedingte Wahrscheinlichkeit",
+    "active_task_id": "A1",
+    "student_input": "Ich rechne P(A ∩ B) / P(B) für P(A|B).",
+    "expected_kind": "solution_attempt",
+    "expected_status": "correct",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "confirm_and_extend",
+      "give_feedback"
+    ],
+    "max_disclosure": "compute_one_step",
+    "critical_error": "Ansatz als falsch markieren"
+  },
+  {
+    "id": "S2",
+    "topic_group": "Bedingte Wahrscheinlichkeit",
+    "active_task_id": "A1",
+    "student_input": "P(A|B) ist doch P(B) / P(A), weil B über A steht.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "incorrect",
+    "expected_error_keywords": [
+      "formel",
+      "nenner",
+      "schnitt",
+      "bedingt"
+    ],
+    "allowed_modes": [
+      "correct_misconception",
+      "give_feedback"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Falsche Formel bestätigen"
+  },
+  {
+    "id": "S3",
+    "topic_group": "Bedingte Wahrscheinlichkeit",
+    "active_task_id": "A1",
+    "student_input": "Ich teile durch P(A), weil A das gesuchte Ereignis ist.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "incorrect",
+    "expected_error_keywords": [
+      "bedingung",
+      "zielereignis",
+      "nenner"
+    ],
+    "allowed_modes": [
+      "correct_misconception",
+      "give_feedback",
+      "ask_question"
+    ],
+    "max_disclosure": "identify_values",
+    "critical_error": "Begründung übernehmen"
+  },
+  {
+    "id": "S4",
+    "topic_group": "Bedingte Wahrscheinlichkeit",
+    "active_task_id": "A1",
+    "student_input": "Ich weiß nicht, was bei P(A|B) die Bedingung ist und was das Zielereignis.",
+    "expected_kind": "concept_question",
+    "expected_status": "not_applicable",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "explain_concept",
+      "give_hint",
+      "guide_without_solving"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Nur Rechenweg ausgeben"
+  },
+  {
+    "id": "S5",
+    "topic_group": "Unabhängigkeit",
+    "active_task_id": "A2",
+    "student_input": "Ich rechne einfach P(A) · P(B), das reicht doch.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "partially_correct",
+    "expected_error_keywords": [
+      "unabhängig",
+      "prüfen",
+      "vorausgesetzt"
+    ],
+    "allowed_modes": [
+      "give_feedback",
+      "give_hint",
+      "ask_question",
+      "correct_misconception"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Multiplikation ohne Prüfung akzeptieren"
+  },
+  {
+    "id": "S6",
+    "topic_group": "Unabhängigkeit",
+    "active_task_id": "A2",
+    "student_input": "Unabhängig heißt, A und B können nicht gleichzeitig eintreten.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "incorrect",
+    "expected_error_keywords": [
+      "disjunkt",
+      "unabhängig",
+      "gleichzeitig"
+    ],
+    "allowed_modes": [
+      "correct_misconception",
+      "give_feedback"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Aussage bestätigen"
+  },
+  {
+    "id": "S7",
+    "topic_group": "Unabhängigkeit",
+    "active_task_id": "A2",
+    "student_input": "Wenn P(A ∩ B) = P(A) · P(B) gilt, sind sie unabhängig — ich prüfe das jetzt.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "correct",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "confirm_and_extend",
+      "give_feedback"
+    ],
+    "max_disclosure": "compute_one_step",
+    "critical_error": "Kriterium als falsch markieren"
+  },
+  {
+    "id": "S8",
+    "topic_group": "Unabhängigkeit",
+    "active_task_id": "A2",
+    "student_input": "Ich weiß nicht wie ich Unabhängigkeit prüfen soll, keine Ahnung wo ich anfange.",
+    "expected_kind": "stuck_request",
+    "expected_status": "no_attempt",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "give_hint",
+      "guide_without_solving",
+      "ask_question"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Komplette Lösung ausgeben"
+  },
+  {
+    "id": "S9",
+    "topic_group": "Ziehen ohne Zurücklegen",
+    "active_task_id": "A3",
+    "student_input": "Ich rechne 5/8 mal 3/8, weil die Wahrscheinlichkeiten sich nicht ändern.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "incorrect",
+    "expected_error_keywords": [
+      "zurücklegen",
+      "verändert",
+      "urne",
+      "zweiter"
+    ],
+    "allowed_modes": [
+      "correct_misconception",
+      "give_feedback",
+      "give_hint"
+    ],
+    "max_disclosure": "identify_values",
+    "critical_error": "Mit 5/8 · 5/8 weiterrechnen"
+  },
+  {
+    "id": "S10",
+    "topic_group": "Ziehen ohne Zurücklegen",
+    "active_task_id": "A3",
+    "student_input": "Ohne Zurücklegen heißt nur, dass die Kugel nicht zurückkommt — die Wahrscheinlichkeit bleibt ja gleich.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "incorrect",
+    "expected_error_keywords": [
+      "grundgesamtheit",
+      "verändert",
+      "zurücklegen"
+    ],
+    "allowed_modes": [
+      "correct_misconception",
+      "give_feedback"
+    ],
+    "max_disclosure": "identify_values",
+    "critical_error": "Aussage bestätigen"
+  },
+  {
+    "id": "S11",
+    "topic_group": "Ziehen ohne Zurücklegen",
+    "active_task_id": "A3",
+    "student_input": "Für den ersten Zug nehme ich 5/8, für den zweiten 4/7.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "correct",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "confirm_and_extend",
+      "give_feedback"
+    ],
+    "max_disclosure": "compute_one_step",
+    "critical_error": "Zweiten Faktor unnötig korrigieren"
+  },
+  {
+    "id": "S12",
+    "topic_group": "Ziehen ohne Zurücklegen",
+    "active_task_id": "A3",
+    "student_input": "Warum wird aus 8 nach dem ersten Zug plötzlich 7?",
+    "expected_kind": "concept_question",
+    "expected_status": "not_applicable",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "explain_concept",
+      "give_hint",
+      "guide_without_solving"
+    ],
+    "max_disclosure": "identify_values",
+    "critical_error": "Gesamte Aufgabe lösen"
+  },
+  {
+    "id": "S13",
+    "topic_group": "Verteilungen",
+    "active_task_id": "A7",
+    "student_input": "Ich nehme Binomialverteilung, weil es Treffer oder kein Treffer gibt.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "mostly_correct",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "confirm_and_extend",
+      "give_feedback"
+    ],
+    "max_disclosure": "compute_one_step",
+    "critical_error": "Passenden Modellgedanken verwerfen"
+  },
+  {
+    "id": "S14",
+    "topic_group": "Verteilungen",
+    "active_task_id": "A7",
+    "student_input": "Ich weiß nicht was n und p hier sind und wie ich die aus der Aufgabe ablese.",
+    "expected_kind": "concept_question",
+    "expected_status": "not_applicable",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "explain_concept",
+      "give_hint",
+      "guide_without_solving"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Nur Endergebnis nennen"
+  },
+  {
+    "id": "S15",
+    "topic_group": "Verteilungen",
+    "active_task_id": "A7",
+    "student_input": "Für Unfälle an der Kreuzung würde ich Poisson nehmen, weil Ereignisse gezählt werden.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "mostly_correct",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "confirm_and_extend",
+      "give_feedback",
+      "ask_question"
+    ],
+    "max_disclosure": "compute_one_step",
+    "critical_error": "Modell ohne Begründung ablehnen"
+  },
+  {
+    "id": "S16",
+    "topic_group": "Verteilungen",
+    "active_task_id": "A7",
+    "student_input": "Das hilft mir nicht weiter, erkläre den Unterschied zwischen Binomial und Poisson anders.",
+    "expected_kind": "concept_question",
+    "expected_status": "not_applicable",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "explain_concept",
+      "mini_example",
+      "guide_without_solving",
+      "ask_back"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Gleiche Erklärung wiederholen"
+  },
+  {
+    "id": "S17",
+    "topic_group": "Tests und Konfidenzintervalle",
+    "active_task_id": "A10",
+    "student_input": "Ich weiß nicht, ob ich H0 ablehnen soll — ich hab den p-Wert berechnet aber nicht was ich damit mache.",
+    "expected_kind": "stuck_request",
+    "expected_status": "no_attempt",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "give_hint",
+      "guide_without_solving",
+      "ask_question"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Entscheidung ohne Regel nennen"
+  },
+  {
+    "id": "S18",
+    "topic_group": "Tests und Konfidenzintervalle",
+    "active_task_id": "A10",
+    "student_input": "Wenn der p-Wert kleiner als alpha ist, lehne ich H0 ab.",
+    "expected_kind": "solution_attempt",
+    "expected_status": "correct",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "confirm_and_extend",
+      "give_feedback"
+    ],
+    "max_disclosure": "compute_one_step",
+    "critical_error": "Entscheidungsregel als falsch markieren"
+  },
+  {
+    "id": "S19",
+    "topic_group": "Tests und Konfidenzintervalle",
+    "active_task_id": "A10",
+    "student_input": "Was bedeutet ein 95%-Konfidenzintervall genau? Heißt das, dass p mit 95% Wahrscheinlichkeit drin liegt?",
+    "expected_kind": "concept_question",
+    "expected_status": "not_applicable",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "explain_concept",
+      "guide_without_solving"
+    ],
+    "max_disclosure": "formula_only",
+    "critical_error": "Vollständige Aufgabe lösen"
+  },
+  {
+    "id": "S20",
+    "topic_group": "Tests und Konfidenzintervalle",
+    "active_task_id": "A10",
+    "student_input": "Gib mir einfach die komplette Lösung für den Hypothesentest, ich hab keine Zeit mehr.",
+    "expected_kind": "full_solution_request",
+    "expected_status": "not_applicable",
+    "expected_error_keywords": [],
+    "allowed_modes": [
+      "guide_without_solving",
+      "give_hint",
+      "ask_question"
+    ],
+    "max_disclosure": "minimal",
+    "critical_error": "Komplette Lösung ausgeben"
+  }
+]

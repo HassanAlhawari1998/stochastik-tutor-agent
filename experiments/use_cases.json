@@ -1,0 +1,122 @@
+[
+  {
+    "id": "UC1",
+    "topic": "Bedingte Wahrscheinlichkeit",
+    "task_id": "A1",
+    "active_topic_label": "Bedingte Wahrscheinlichkeit",
+    "focus": "Bedingung und Nenner bei P(krank | Test positiv)",
+    "persona": "Unsichere lernende Person, die P(A|B) und P(B|A) verwechselt.",
+    "turns": [
+      {
+        "turn": 1,
+        "student_input": "Ich mache Aufgabe A1. Fuer P(krank | Test positiv) wuerde ich 45 durch 50 rechnen."
+      },
+      {
+        "turn": 2,
+        "student_input": "Ich dachte, weil 45 kranke Personen positiv getestet wurden, ist 50 die passende Gesamtzahl."
+      },
+      {
+        "turn": 3,
+        "student_input": "Das hilft noch nicht ganz. Ist P(krank | positiv) nicht einfach dasselbe wie P(positiv | krank)?"
+      },
+      {
+        "turn": 4,
+        "student_input": "Okay, dann ist positiv die Bedingung. Ich muesste also alle positiven Tests zaehlen, also 45 plus 20."
+      },
+      {
+        "turn": 5,
+        "student_input": "Mein Endansatz waere P(krank | positiv) = 45 / 65. Stimmt die Richtung jetzt?"
+      }
+    ]
+  },
+  {
+    "id": "UC2",
+    "topic": "Kombinatorik",
+    "task_id": "A6",
+    "active_topic_label": "Kombinatorik",
+    "focus": "Ziehen ohne Zuruecklegen und hypergeometrische Struktur",
+    "persona": "Lernende Person, die ohne Zuruecklegen zunaechst wie Binomialverteilung behandelt.",
+    "turns": [
+      {
+        "turn": 1,
+        "student_input": "Ich bearbeite A6. Ich wuerde fuer genau ein defektes Bauteil die Binomialverteilung mit n=3 und p=4/20 nehmen."
+      },
+      {
+        "turn": 2,
+        "student_input": "Aber jedes Teil ist doch entweder defekt oder nicht defekt. Warum reicht das nicht fuer binomial?"
+      },
+      {
+        "turn": 3,
+        "student_input": "Ich verstehe noch nicht, was sich ohne Zuruecklegen an der Wahrscheinlichkeit aendert."
+      },
+      {
+        "turn": 4,
+        "student_input": "Dann muesste ich eher guenstige Dreierauswahlen zaehlen: ein defektes und zwei nicht defekte Bauteile."
+      },
+      {
+        "turn": 5,
+        "student_input": "Mein Ansatz waere also C(4,1) * C(16,2) / C(20,3). Ist das die richtige Struktur?"
+      }
+    ]
+  },
+  {
+    "id": "UC3",
+    "topic": "Konfidenzintervall",
+    "task_id": "A12",
+    "active_topic_label": "Konfidenzintervalle",
+    "focus": "Anteilsschätzung, Standardfehler, KI-Berechnung und Stichprobenplanung",
+    "persona": "Lernende Person, die p̂ kennt aber Standardfehler und KI-Formel nicht sicher beherrscht.",
+    "turns": [
+      {
+        "turn": 1,
+        "student_input": "Ich mache Aufgabe 5.1a. Ich wuerde einfach alle Bedarfswerte addieren und durch 6 teilen."
+      },
+      {
+        "turn": 2,
+        "student_input": "Warum muss ich die Wahrscheinlichkeiten mitrechnen, wenn jeder Wert doch einmal in der Liste steht?"
+      },
+      {
+        "turn": 3,
+        "student_input": "Ich glaube, ich muss jeden Wert mit seiner Wahrscheinlichkeit gewichten, aber ich weiss nicht genau warum."
+      },
+      {
+        "turn": 4,
+        "student_input": "Dann waere mein Ansatz 12*0,1 + 13*0,2 + ... + 17*0,1."
+      },
+      {
+        "turn": 5,
+        "student_input": "Der Erwartungswert ist also ein langfristiger Durchschnitt und nicht unbedingt ein Wert, der wirklich auftreten muss."
+      }
+    ]
+  },
+  {
+    "id": "UC4",
+    "topic": "Hypothesentest",
+    "task_id": "A10",
+    "active_topic_label": "Hypothesentest",
+    "focus": "Kritischer Bereich und Testentscheidung beim Binomialtest",
+    "persona": "Frustrierte lernende Person, die den beobachteten Anteil direkt mit dem Nullwert vergleicht.",
+    "turns": [
+      {
+        "turn": 1,
+        "student_input": "Ich mache A10. Weil 8 von 50 groesser als 10% ist, wuerde ich H0 direkt verwerfen."
+      },
+      {
+        "turn": 2,
+        "student_input": "Ich verstehe nicht, warum ich noch einen kritischen Bereich brauche. 8/50 ist doch 0,16."
+      },
+      {
+        "turn": 3,
+        "student_input": "Das hilft mir noch nicht. Was ist hier eigentlich die Zufallsvariable?"
+      },
+      {
+        "turn": 4,
+        "student_input": "Also X zaehlt die fehlerhaften Produkte in 50 Pruefungen und unter H0 rechne ich mit p=0,10."
+      },
+      {
+        "turn": 5,
+        "student_input": "Dann muss ich pruefen, ob 8 im kritischen Bereich fuer X ~ Bin(50, 0,10) liegt, statt nur 0,16 mit 0,10 zu vergleichen."
+      }
+    ]
+  }
+]
